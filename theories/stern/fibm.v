@@ -1373,7 +1373,7 @@ Lemma lucas_injective_bis a b: (lucas a == lucas b) = (a== b).
 Proof. exact: (inj_eq lucas_injective). Qed.
 
 Lemma lucas_smonotoneE m n: 
-  lucas m < lucas n = [|| (0< m < n), (m==1) && (n== 0)| (m == 0) && (2<= n )].
+  (lucas m < lucas n) = [|| (0< m < n), (m==1) && (n== 0)| (m == 0) && (2<= n )].
 Proof.
 case nz: (n==0).
    rewrite (eqP nz) /= leqn0; case: m => [|[|m]] //. 
@@ -1387,7 +1387,7 @@ by rewrite ltnNge lucas_monotone lt0n ?mz // nz h.
 Qed.
 
 Lemma lucas_monotoneE m n: 
-  lucas m <= lucas n = 
+  (lucas m <= lucas n) = 
     [|| m== n, 0< m < n, (m==1) && (n== 0)| (m == 0) && (2<= n )].
 Proof. by rewrite leq_eqVlt lucas_injective_bis lucas_smonotoneE. Qed.
 
@@ -1482,7 +1482,7 @@ case: n => // n H; rewrite /coprime gcd_lucas_fib1 - (gcdn_modl).
 by move: (mod3_small n.+1) H; case: (n.+1 %% 3) => [|[ | [| ]]].
 Qed.
 
-Lemma fib_mod3 n: 3 %| (fib n) =  (4 %| n).
+Lemma fib_mod3 n : (3 %| (fib n)) = (4 %| n).
 Proof.
 pose p n := (3 %| fib n) = (4 %| n).
 suff: [/\ p n, p n.+1, p n.+2 & p n.+3] by case.
@@ -1492,7 +1492,7 @@ move => <-; rewrite - addnn - modnDm.
 by move: (mod3_small (fib n)); case: (fib n %% 3) => [|[|[|]]].
 Qed.
 
-Lemma lucas_mod3 n: 3 %| (lucas n) = (n== 2 %[mod 4]).
+Lemma lucas_mod3 n: (3 %| (lucas n)) = (n== 2 %[mod 4]).
 Proof.
 case:n => [| [| n ]] //.
 rewrite -{3} (add0n 2) - {2} (addn2 n) eqn_modDr - (add1n n) lucas_add /dvdn.
@@ -1719,7 +1719,7 @@ by case: odd; [ rewrite - addnA subnKC | rewrite addnCA subnK].
 Qed.
 
 
-Lemma lucas_is_square n x: (lucas n) == x^2  = 
+Lemma lucas_is_square n x : ((lucas n) == x^2) = 
    ((n==1) &&(x==1 )) || (n==3) && (x==2).
 Proof.
 apply/idP/idP; last by case/orP => /andP[/eqP -> /eqP ->].
@@ -2297,7 +2297,7 @@ have mk5: (5 <= m + k).
   exact: (leq_add m3 k2).
 move: (gtn_eqF mk5)  (gtn_eqF (ltnW mk5)) (ltnW(ltnW mk5))=> mk4 mk3 mk5'.
 move: (gtn_eqF mk5') (gtn_eqF (ltnW mk5')) => mk2 mk1.
-have Hw p: p.*2 ==1 = false by case:p.
+have Hw p: (p.*2 ==1) = false by case:p.
 have LTD m' k': (k' == 0) = false -> m' - k' < m' + k'.
   move => k'z; apply:(leq_ltn_trans (leq_subr k' m')). 
   by rewrite ltn_paddr // lt0n k'z.
@@ -2450,14 +2450,14 @@ case: (ltngtP a 1).
 Qed.
 
 Lemma fib_times_c_is_fib3 n k : 
-  fib n == 2 * (fib k) = ((k==0) && (n==0)) || ((n==3) && ((k==1) || (k==2))).
+  (fib n == 2 * (fib k)) = ((k==0) && (n==0)) || ((n==3) && ((k==1) || (k==2))).
 Proof.
 rewrite (lucas_times_fib_is_fib k n 0) andbF !orbF /= (eq_sym 0 k).
 by case kz: (k==0); rewrite ? orbF // (eqP kz) !andbF orbb orbF.
 Qed.
 
 Lemma fib_times_c_is_fib4 n k : 
-  fib n == 3 * (fib k) = ((k==0) && (n==0)) || (((k==1) || (k==2)) &&(n==4)).
+  (fib n == 3 * (fib k)) = ((k==0) && (n==0)) || (((k==1) || (k==2)) &&(n==4)).
 Proof.
 rewrite (lucas_times_fib_is_fib k n 2) /= (eq_sym 2 k).
 by case kz: (k==2); rewrite ? orbF //= (eqP kz) orbb.
@@ -2492,7 +2492,7 @@ Qed.
 
 
 Lemma fib_times_lucas_is_lucas n k m: 
-  lucas n == (fib m) * (lucas k) = 
+  (lucas n == (fib m) * (lucas k)) = 
   [ || ((m==1) || (m==2)) && (n == k),
     ((k==1) &&
     [|| (n==0) &&(m==3), (n==1) &&((m==1) || (m==2))  | (n==2)&&(m==4) ])
@@ -2568,7 +2568,7 @@ Qed.
 
 
 Lemma lucas_times_lucas_is_lucas m n k: k <= m -> 
-  lucas n == (lucas m) * (lucas k) = 
+  (lucas n == (lucas m) * (lucas k)) = 
   [ || [&& k ==0, m == 0 & n == 3],
        [&& k ==0, m == 1 & n == 0] |
        [&& k ==1 & m == n] ].
@@ -2602,7 +2602,7 @@ by rewrite -{1} (subnK km) -addnA addnn oddD /= odd_double addbF; case:odd.
 Qed.
 
 Lemma fib_times_fib_is_lucas m n k: k <= m -> 
-  lucas n == (fib m) * (fib k) = 
+  (lucas n == (fib m) * (fib k)) = 
   [|| (m==3) && [|| (k==1) && (n==0), (k==2) && (n==0) | (k==3) && (n==3)],
     (k==1) && [|| (n==1)&&(m==1), (n==1) &&(m==2) | (n==2) && (m==4) ] |
     (k==2) && [|| (n==1) &&(m==2) | (n==2) && (m==4) ] ].
@@ -2858,7 +2858,7 @@ case: (ltngtP (k.*2 + 4).+2 (m.*2)) => eg.
 Qed.
 
 Lemma fib_sum_square_is_fib_square_bis m n k: 
-  (fib m)^2  + (fib n)^2 == (fib k)^2 =
+  ((fib m)^2  + (fib n)^2 == (fib k)^2) =
     ((m==0) && (fib n== fib k)) || ((n == 0) && (fib m== fib k)).
 Proof.
 wlog: m n / m <= n.
@@ -3893,7 +3893,7 @@ move => j H i k /=; case: (i==k); first by apply:iota_rem_lespec_sorted.
 simpl; case ww:(i == k.+2); first by apply:iota_rem_lespec_sorted.
 move: (H i.+1 k); clear; case: j => // j /=.
 case wwb: (i.+1 == k). 
-  have wwc: k == k.+1 = false by apply/negP => /eqP; exact: n_Sn.
+  have wwc: (k == k.+1) = false by apply/negP => /eqP; exact: n_Sn.
   by case:j => // j /=; rewrite eqSS (eqP wwb) wwc /= (eqP wwb) eqxx orbT.
 rewrite /= eqSS; case wwc: (i == k.+1); last by rewrite /= eqxx.
 rewrite (eqP wwc);case: j => // j /=.
@@ -5852,5 +5852,3 @@ have ea:(k + j.*2) = (j*4).-2 + (k - j.*2).+2.
 rewrite ea (FR_fib_sum1 _ lt1) eb /= doubleK uphalf_double mulnC. 
 by rewrite -{2}(subnK lt2) halfD odd_double doubleK andbF add0n addnK subn1.
 Qed.
-
-
