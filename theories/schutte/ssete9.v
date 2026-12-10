@@ -1338,7 +1338,7 @@ move => a' _ n' b' Hb; case; first by rewrite T1addn0 T1subnn.
 move => a n b nb /=.
 case (T1ltgtP a' a) => pa.
     by rewrite /= pa (T1lt_anti pa) (T1lt_ne' pa).
-  have hh: a' == zero = false by move: pa; case a' => //; rewrite T1ltn0.
+  have hh: (a' == zero) = false by move: pa; case a' => //; rewrite T1ltn0.
   by rewrite /= !T1ltnn ltnn !eqxx /= T1ltNge add_le1 hh /= Hb.
 rewrite /= T1ltnn eqxx - addnS addKn  addnC eqn_simpl1 ltn_simpl1 pa.
 by move: nb; case: eqP => // -> nb; rewrite (T1nf_finite nb).
@@ -2566,7 +2566,7 @@ Proof. done. Qed.
 Lemma exp1x x: one ^ x = one.
 Proof. by rewrite /T1exp expO_1n expF_1n. Qed.
 
-Lemma exp_eq0 x y:  x^y ==  zero = ((x==zero) && (y != zero)).
+Lemma exp_eq0 x y : (x^y == zero) = ((x==zero) && (y != zero)).
 Proof.
 rewrite /T1exp T1mul_eq0 expO_eq0 expF_eq0.
 rewrite - andb_orr; case pa: (x==zero) => //; rewrite !andTb.
@@ -2965,7 +2965,7 @@ Notation "x > y"  := (y < x) (only parsing)  : g0_scope.
 
 (** Main result: Our comparison is a fix-point *)
 
-Lemma T2ltE x y : x < y  = lt_rec T2lt x y.
+Lemma T2ltE x y : (x < y) = lt_rec T2lt x y.
 Proof.
 have aux: forall n x y, 
      ((size x + size y) < n)%N -> T2lta n x y = (x < y).
@@ -2991,11 +2991,11 @@ Definition lt_psi  a b a' b':=
    || ((a' < a)  && ([a, b] < b'))
    || ((a' < a)  && ([a, b] == b')).
 
-Lemma T2lt_psi a b a' b': [a,b] < [a', b'] = lt_psi a b a' b'.
+Lemma T2lt_psi a b a' b' : ([a,b] < [a', b']) = lt_psi a b a' b'.
 Proof. by rewrite {1} T2ltE /lt_rec ltnn if_same if_simpl.  Qed.
 
 Lemma T2lt_consE a b n c a' b' n' c' : 
-   cons a b n c < cons a' b' n' c' =
+   (cons a b n c < cons a' b' n' c') =
      if (lt_psi a b a' b') then true
      else if ((a== a') && (b==b')) then
        if (n < n')%N then true 
@@ -3006,7 +3006,7 @@ Proof. by rewrite {1} T2ltE. Qed.
 (** Less-or-equal *)
 
 Lemma T2le_consE a b n c a' b' n' c' : 
-   cons a b n c <= cons a' b' n' c' =
+   (cons a b n c <= cons a' b' n' c') =
      if (lt_psi a b a' b') then true
      else if ((a== a') && (b==b')) then
        if (n < n')%N then true 
@@ -3067,11 +3067,11 @@ by case: n => // n p //=; rewrite ltnS T2lt_consE if_same if_simpl.
 Qed.
 
 Lemma psi_lt1 a b c  n a' b':
-   cons a b n c < [a', b'] = ([a, b] < [a', b']).
+   (cons a b n c < [a', b']) = ([a, b] < [a', b']).
 Proof. by rewrite  T2lt_consE T2lt_psi T2ltn0 ! if_same if_simpl. Qed.
 
 
-Lemma psi_lt2 a b n c n' c':  cons a b n' c' < cons a b n c = 
+Lemma psi_lt2 a b n c n' c' : (cons a b n' c' < cons a b n c) = 
    (if (n' < n)%N then true else if n' == n then c' < c else false).
 Proof. by rewrite T2lt_consE -T2lt_psi T2ltnn !eqxx. Qed.
 
@@ -3810,7 +3810,7 @@ Qed.
 Lemma nf_add a b: T2nf a -> T2nf b -> T2nf (a + b).
 Proof.
 have psi1: forall a' b' n' c' a b, 
-   cons a' b' n' c' < [a,b] = ([a', b'] < [a,b]).
+   (cons a' b' n' c' < [a,b]) = ([a', b'] < [a,b]).
   move => a' b' n' c' a'' b''. 
   by rewrite T2lt_consE T2ltn0 ltn0 !if_same if_simpl T2lt_psi. 
 elim: a b => // a Ha b Hb n c Hc [] // a' b' n' c' ha hb /=.
@@ -4696,7 +4696,7 @@ Notation "x >= y" := (y <= x) (only parsing) : ak_scope.
 Notation "x > y"  := (y < x) (only parsing)  : ak_scope.
 
 
-Lemma T3ltE x y : x < y  = lt_rec T3lt x y.
+Lemma T3ltE x y : (x < y) = lt_rec T3lt x y.
 Proof.
 have aux: forall n x y, 
      ((size x + size y) < n)%N -> T3lta n x y = (x < y).
@@ -4727,12 +4727,12 @@ Definition lt_psi (a b c a' b' c': T3):=
       ((a' < a) && ([a,b,c] < c')) |
       ((a' < a) && ([a,b,c] == c'))].
 
-Lemma T3lt_psi a b c  a' b' c': [a,b,c] < [a', b',c'] = lt_psi a b c a' b' c'.
+Lemma T3lt_psi a b c  a' b' c': ([a,b,c] < [a', b',c']) = lt_psi a b c a' b' c'.
 Proof. by rewrite {1} T3ltE /lt_rec ltnn if_same if_simpl.  Qed.
 
 
 Lemma T3lt_consE a b c n d  a' b' c' n' d' : 
-   cons a b c n d < cons a' b' c' n' d' =
+   (cons a b c n d < cons a' b' c' n' d') =
      if ([a, b, c] < [a', b', c']) then true
      else if ([a, b, c] == [a', b', c']) then
        if (n < n')%N then true 
@@ -4923,7 +4923,7 @@ Qed.
 
 
 Lemma T3le_consE a b c n d  a' b' c' n' d' : 
-   cons a b c n d <= cons a' b' c' n' d' =
+   (cons a b c n d <= cons a' b' c' n' d') =
      if ([a, b, c] < [a', b', c']) then true
      else if ([a, b, c] == [a', b', c']) then
        if (n < n')%N then true 
@@ -4940,7 +4940,7 @@ rewrite /T3le T3lt_consE; case: (T3ltgtP [a, b, c]  [a', b', c']) => //.
   by move => ->; rewrite T3eqE !eqxx /=.
 Qed.
 
-Lemma T3lt_psi' a b c a' b' c': [a, b, c] < [a', b', c' ] =
+Lemma T3lt_psi' a b c a' b' c' : ([a, b, c] < [a', b', c' ]) =
   [|| [&& a==a', b==b' & c < c'],
       [&& a==a', b < b' & c < [a', b', c'] ],
       [&& a==a', b' <b & [a,b,c] <= c'],
@@ -5163,10 +5163,10 @@ by case: (T3ltgtP b' b) => //=; rewrite orbF aux.
 Qed.
 
 Lemma psi_lt1 a b c d n a' b' c':
-   cons a b c n d < [a', b', c'] = ([a, b,c] < [a', b', c']).
+  (cons a b c n d < [a', b', c']) = ([a, b,c] < [a', b', c']).
 Proof. by rewrite  T3lt_consE T3lt_psi T3ltn0 ! if_same if_simpl. Qed.
 
-Lemma psi_lt2 a b c n d n' d':  cons a b c n' d' < cons a b c n d = 
+Lemma psi_lt2 a b c n d n' d' : (cons a b c n' d' < cons a b c n d) = 
    (if (n' < n)%N then true else if n' == n then d' < d else false).
 Proof. by rewrite T3lt_consE T3ltnn eqxx. Qed.
 
@@ -5362,7 +5362,7 @@ Fixpoint T1_T3 (c:CantorOrdinal.T1) : T3 :=
   else zero.
 
 Lemma lt_epsilon0 a b c n d :
-  cons a b c n d < epsilon0 = [&& a==zero, b == zero & c < epsilon0 ].
+  (cons a b c n d < epsilon0) = [&& a==zero, b == zero & c < epsilon0 ].
 Proof.
 rewrite psi_lt1 T3lt_psi /lt_psi !T3ltn0 !T3lt0n !T3lt1 /= !andbF !orbF.
 by case pa: (a== zero) => /=; rewrite ? orbF // T3eqE pa /=.
@@ -5477,7 +5477,7 @@ Qed.
 
 
 Lemma lt_omega1 c n d a' b' c' n' d' :
-   cons zero zero c n d < cons a' b' c' n' d' = 
+   (cons zero zero c n d < cons a' b' c' n' d') = 
      if ((a'== zero) && (b'==zero)) then
        ((c < c') || ((c==c') && ((n < n')%N || ((n==n') && (d < d')))))
     else  (c < [a', b', c']).
@@ -7117,7 +7117,7 @@ Lemma ap_pr2CE (c := cons zero zero T3bad 1 zero):
 Proof.
 move => a b na nb.
 have aux: forall a' b' c' n' d',
-    cons a' b' c' n' d' < c =
+    (cons a' b' c' n' d' < c) =
      if (a'==zero) && (b'==zero) then 
          if (c' < T3bad) then true else if (c'==T3bad) then n'==0  else false
      else  ([a', b', c'] < T3bad).
@@ -7314,7 +7314,3 @@ Lemma foo: acc_T3 zero.
 Proof.  
 Abort.
 *)
-
-
-
-

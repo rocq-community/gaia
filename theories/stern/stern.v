@@ -3846,7 +3846,7 @@ by move: ha; rewrite (eqP hd).
 Qed.
 
 Lemma pair_lt_le a b:  good_pair a -> good_pair b -> 
-  a < b = (a <= b) && (a != b).
+  (a < b) = (a <= b) && (a != b).
 Proof.
 move => sa sb.
 rewrite /pair_lt /pair_le ltn_neqAle andbC.

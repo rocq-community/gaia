@@ -1103,7 +1103,7 @@ case: (ozero_dichot ob) => bz.
   exists a, \1c, \0c;split;fprops.
     by rewrite (oprod1r oa).
   by rewrite bz (oprod0r).
-case: (oleT_ell (OS_degree oa) (OS_degree ob)); last first => cab.
+case: (oleT_ell (OS_degree oa) (OS_degree ob)) => cab; last first.
     case: (nesym (proj2 bz)); apply:(osum2_a_ab oa ob).
     rewrite hc;apply: (ord_negl_p7 bz az cab).
   case: (nesym (proj2 az)); apply:(osum2_a_ab ob oa).
