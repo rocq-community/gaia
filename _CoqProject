@@ -6,6 +6,8 @@
 -arg -w -arg -deprecated-hint-without-locality
 -arg -w -arg -deprecated-ident-entry
 -arg -w -arg -deprecated-hint-rewrite-without-locality
+# to handle when requiring Rocq >= 9.3
+-arg -w -arg -rewrite-rw
 
 theories/sets/sset1.v
 theories/sets/sset2_aux.v
